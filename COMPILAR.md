@@ -5,6 +5,8 @@ aqui significa **instalar as dependências, preparar a base e subir os dois
 serviços** (API e interface). Há dois caminhos:
 
 - **A. Local, sem Docker** — recomendado para desenvolver e para a banca.
+- **Atalho (Windows):** `iniciar_demo.bat` faz o caminho A sozinho (pré-voo, seed e as duas
+  janelas da API e da interface), usando as venvs que encontrar; ver o cabeçalho do arquivo.
 - **B. Docker Compose** — sobe MySQL, API e interface com um comando.
 
 ---
@@ -82,7 +84,7 @@ INFO     Seed concluído.
 > O aviso *"Modelo de embeddings indisponível … usando gerador determinístico"*
 > é normal sem o `sentence-transformers` (veja a seção C).
 
-Confira a instalação com os testes automatizados (88 testes, ~15 s):
+Confira a instalação com os testes automatizados (146 testes, ~1 min):
 
 ```powershell
 python -m pytest
@@ -95,7 +97,17 @@ uvicorn app.main:app --reload --port 8001
 ```
 
 - Documentação interativa: <http://localhost:8001/docs>
-- Diagnóstico: <http://localhost:8001/saude>
+- Diagnóstico: <http://localhost:8001/saude> (campo `pendencias`: problemas de configuração)
+
+Na subida, a API registra no log um **pré-voo** (`[pré-voo] ...`): chave de API
+ausente para o provedor escolhido, embeddings que caíram no gerador
+determinístico, índice vazio ou construído por outro gerador, banco sem usuários.
+O mesmo diagnóstico, sem subir a API:
+
+```powershell
+python -m scripts.verificar_ambiente               # variáveis, embeddings, índice e banco
+python -m scripts.verificar_ambiente --provedores  # + uma chamada curta a cada modelo
+```
 
 Deixe este terminal aberto.
 
@@ -228,6 +240,7 @@ Resultados em `backend/avaliacao/resultados/` (copie `figuras/*.pdf` e
 
 | Objetivo | Comando (na pasta `backend`, com o `.venv` ativo) |
 |---|---|
+| Conferir o ambiente (pré-voo) | `python -m scripts.verificar_ambiente [--provedores]` |
 | Rodar os testes | `python -m pytest` |
 | Recriar usuários e amostras | `python -m scripts.seed` |
 | Ressegmentar as normas | `python -m scripts.seed --forcar` |

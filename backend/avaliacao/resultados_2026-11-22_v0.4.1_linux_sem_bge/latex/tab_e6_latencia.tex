@@ -1,0 +1,24 @@
+% Gerado por avaliacao/relatorio.py — nao editar a mao; rode novamente a avaliacao.
+\begin{table}[htbp]
+\caption{Tempo de resposta por etapa (ms)}\label{tab:latencia}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Etapa & n & Mediana & P95 & Máximo \\
+\midrule
+Registrar demanda (HTTP) & 32 & 18,3 & 25,5 & 28,8 \\
+Recuperação & 29 & 11,6 & 15,3 & 16,7 \\
+Geração (provedor determinístico) & 29 & 0,1 & 0,1 & 0,2 \\
+Normalização, verificação e análise & 29 & 12,8 & 26,4 & 34,9 \\
+Persistência e auditoria & 29 & 3,8 & 5,2 & 6,1 \\
+Total do orquestrador & 29 & 28,7 & 42,2 & 51,0 \\
+Gerar minuta (HTTP) & 32 & 36,2 & 50,0 & 58,4 \\
+Validar (HTTP) & 29 & 7,9 & 11,1 & 13,2 \\
+Exportar .docx (HTTP) & 29 & 88,2 & 117,5 & 126,0 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}{\small \textbf{Fonte:} Elaborado pelo autor (2026), a partir de \texttt{avaliacao/resultados/resumo.json}.}\par
+{\small \textbf{Nota:} provedor de linguagem determinístico; o tempo do modelo de linguagem real não está incluído.}\end{minipage}
+\end{table}

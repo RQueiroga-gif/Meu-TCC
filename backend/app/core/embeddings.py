@@ -65,7 +65,11 @@ class EmbedderBGE:
         self._nome = nome_modelo or config.EMBEDDING_MODELO
         log.info("Carregando modelo de embeddings: %s", self._nome)
         self._modelo = SentenceTransformer(self._nome)
-        self.dimensao = int(self._modelo.get_sentence_embedding_dimension())
+        # sentence-transformers 6 renomeou o metodo (o antigo emite FutureWarning)
+        dimensao = getattr(self._modelo, "get_embedding_dimension", None) or getattr(
+            self._modelo, "get_sentence_embedding_dimension"
+        )
+        self.dimensao = int(dimensao())
         self.identificador = f"bge:{self._nome}"
         self.limiar = config.RECUPERACAO_LIMIAR
 

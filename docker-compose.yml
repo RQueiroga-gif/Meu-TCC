@@ -1,5 +1,15 @@
 # Ambiente completo: MySQL, backend e frontend.
 # Uso: docker compose up --build   (interface em http://localhost:8501)
+#
+# O backend recebe TODAS as variáveis do .env (env_file) e, por cima delas, as
+# de "environment", que fixam o que muda dentro do contêiner (banco MySQL e
+# caminhos no volume). Sem .env, valem os padrões (provedor echo).
+#
+# Diferença em relação à execução local do TCC: a imagem não instala o
+# sentence-transformers (BGE-M3, ~2 GB) nem o spaCy, então usa o gerador de
+# embeddings determinístico ("hash") e o modo de recuperação lexical (BM25).
+# Para a demonstração com a configuração avaliada, use a execução local
+# (iniciar_demo.bat ou COMPILAR.md, caminho A).
 services:
   mysql:
     image: mysql:8.4
@@ -18,30 +28,29 @@ services:
 
   backend:
     build: ./backend
+    env_file:
+      - path: .env
+        required: false
     environment:
       DB_DIALETO: mysql
       DB_HOST: mysql
+      DB_PORTA: "3306"
       DB_NOME: ${DB_NOME:-dfd}
       DB_USUARIO: ${DB_USUARIO:-dfd}
       DB_SENHA: ${DB_SENHA:-troque-esta-senha}
       SECRET_KEY: ${SECRET_KEY:-troque-esta-chave-em-producao}
-      LLM_PROVEDOR: ${LLM_PROVEDOR:-echo}
-      # Groq (gerador), Gemini (revisor de redacao, RF13) e respectivos modelos
-      LLM_PROVEDOR_CORRECAO: ${LLM_PROVEDOR_CORRECAO:-}
-      LLM_MODELO_CORRECAO: ${LLM_MODELO_CORRECAO:-}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODELO: ${GEMINI_MODELO:-gemini-3.6-flash}
-      GROQ_API_KEY: ${GROQ_API_KEY:-}
-      GROQ_MODELO: ${GROQ_MODELO:-openai/gpt-oss-120b}
-      EMBEDDING_MODELO: ${EMBEDDING_MODELO:-hash}
+      # a imagem não tem o BGE-M3 nem o spaCy (ver cabeçalho)
+      EMBEDDING_MODELO: hash
+      ANONIMIZADOR_NER: "false"
+      # índices e .docx exportados sobrevivem à recriação do contêiner
       INDICE_ARQUIVO: /app/dados/indice.npz
+      INDICE_LEXICAL_ARQUIVO: /app/dados/indice_lexical.json.gz
       PASTA_SAIDA: /app/dados/saida
     extra_hosts: ["host.docker.internal:host-gateway"]
     ports: ["8001:8001"]
     volumes:
-      # scripts/seed.py procura as amostras em <raiz>/ingestao/amostra
+      # scripts/seed.py procura o texto oficial em <raiz>/ingestao/oficial
       - ./ingestao:/ingestao:ro
-      # indice vetorial e .docx exportados sobrevivem a recriacao do container
       - backend-dados:/app/dados
     depends_on:
       mysql: {condition: service_healthy}
@@ -55,6 +64,7 @@ services:
     build: ./frontend
     environment:
       API_URL: http://backend:8001
+      API_TIMEOUT: ${API_TIMEOUT:-180}
     ports: ["8501:8501"]
     depends_on:
       backend: {condition: service_healthy}

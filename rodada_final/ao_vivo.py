@@ -110,6 +110,8 @@ def ambiente(args: argparse.Namespace, **extra: str) -> dict[str, str]:
         "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8",
         "DB_DIALETO": "sqlite", "DB_ARQUIVO": str(DADOS / "dfd.sqlite3"),
         "INDICE_ARQUIVO": str(DADOS / "indice.npz"), "PASTA_SAIDA": str(DADOS / "saida"),
+        # sem esta linha o indice lexical da rodada ia para backend/db, o da base de desenvolvimento
+        "INDICE_LEXICAL_ARQUIVO": str(DADOS / "indice_lexical.json.gz"),
     })
     if args.simulador:
         env.update({"LLM_PROVEDOR": "echo", "LLM_PROVEDOR_CORRECAO": "echo", "EMBEDDING_MODELO": "hash",

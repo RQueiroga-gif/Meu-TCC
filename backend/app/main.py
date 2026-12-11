@@ -19,6 +19,7 @@ from .config import config
 from .core.embeddings import obter_embedder
 from .core.indice import obter_indice
 from .database import aplicar_esquema, saude
+from .diagnostico import ERRO, diagnosticar, registrar_no_log
 from .llm.factory import obter_provedor
 from .routers import auth, demandas, dfd, indicadores, normas
 
@@ -34,11 +35,13 @@ log = logging.getLogger("dfd")
 async def ciclo_de_vida(_: FastAPI):
     """Prepara o banco na subida e registra a configuracao efetiva."""
     aplicar_esquema()
-    if config.chave_insegura:
-        log.warning(
-            "SECRET_KEY padrão em uso: qualquer pessoa pode forjar tokens. Defina uma "
-            "chave própria no .env (python -c \"import secrets; print(secrets.token_hex(32))\")."
-        )
+    # Pre-voo: chave de API ausente, embeddings em fallback, indice vazio ou de
+    # outro gerador aparecem aqui, legiveis, e nao no meio do primeiro uso. Carrega
+    # tambem o gerador de embeddings, para a primeira geracao nao esperar o BGE-M3.
+    try:
+        registrar_no_log(diagnosticar())
+    except Exception:  # noqa: BLE001 — o diagnostico nunca impede a subida
+        log.exception("Falha no diagnostico de configuracao")
     log.info(
         "Banco: %s | Índice: %s (%d trechos) | Provedor de LLM: %s | Revisão de texto: %s",
         config.DB_DIALETO,
@@ -118,4 +121,8 @@ def verificar_saude() -> dict[str, object]:
         "embeddings": {"gerador": embedder.identificador, "semantico": embedder.semantico},
         "provedor_llm": provedor,
         "provedor_correcao": config.LLM_PROVEDOR_CORRECAO or provedor,
+        # Problemas de configuracao que impedem o fluxo (sem valores de chaves)
+        "pendencias": [
+            f"{a.item}: {a.mensagem}" for a in diagnosticar(completo=False) if a.nivel == ERRO
+        ],
     }

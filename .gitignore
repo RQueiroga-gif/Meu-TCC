@@ -20,3 +20,4 @@ backend/db/*.json.gz
 
 # cache de vetores da avaliacao (regeravel)
 backend/avaliacao/cache/
+backend/db/base_limpa/

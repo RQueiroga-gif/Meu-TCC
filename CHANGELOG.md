@@ -1,5 +1,37 @@
 # Histórico de versões
 
+## Ajustes de ambiente para a demonstração — 7 de dezembro de 2026
+
+Sem mudança de versão (continua 0.4.5): nenhuma regra de negócio, prompt, limiar ou
+experimento mudou, e a suíte continua com 146 testes, todos aprovados.
+
+- **Pré-voo de configuração** (`app/diagnostico.py`): na subida, a API registra no log
+  chave de API ausente para o provedor escolhido, embeddings que caíram no gerador
+  determinístico, índice vazio ou construído por outro gerador, NER indisponível,
+  banco sem usuários e `SECRET_KEY` de exemplo. Também carrega o gerador de embeddings
+  na subida, para a primeira geração não esperar o BGE-M3. `GET /saude` ganhou o campo
+  `pendencias`. O mesmo diagnóstico sem subir a API: `python -m scripts.verificar_ambiente`
+  (`--provedores` faz uma chamada curta a cada modelo). Nenhuma mensagem mostra chaves.
+- **`.env.example` completo:** todas as variáveis lidas pelo código, agrupadas
+  (aplicação, banco, RAG, dados pessoais, LLM, saída, frontend), com
+  `BCRYPT_RODADAS`, `GROQ_URL`, `DB_SENHA_ROOT`, `API_URL` e `API_TIMEOUT`, e os
+  caminhos (`DB_ARQUIVO`, `INDICE_*`, `PASTA_SAIDA`) comentados, porque vazios
+  valeriam como caminho.
+- **Docker Compose:** o backend recebe todo o `.env` (`env_file`); o índice lexical
+  passa para o volume; `EMBEDDING_MODELO=hash` e `ANONIMIZADOR_NER=false` ficam
+  explícitos, porque a imagem não instala o BGE-M3 nem o spaCy.
+- **`rodada_final/ao_vivo.py`:** o índice lexical da rodada ia para `backend/db`, o da
+  base de desenvolvimento; agora fica em `rodada_final/ao_vivo/dados`.
+- **`iniciar_demo.bat`:** pré-voo, seed e subida da API e da interface com um clique.
+- **`core/embeddings.py`:** usa `get_embedding_dimension` quando existe (sentence-transformers 6
+  renomeou o método; o antigo emitia `FutureWarning` no console a cada subida).
+- README e COMPILAR.md: contagem de testes (146) e pré-voo.
+- **Tema claro e escuro na interface** (`frontend/.streamlit/config.toml`): menu de três pontos
+  com System / Light / Dark (`toolbarMode = "viewer"`, sem opções de desenvolvedor); azul
+  institucional no claro (#1f4e79) e azul mais claro no escuro (#5b9bd5), para manter o contraste.
+- Restaurada a pasta `avaliacao/resultados_2026-11-22_v0.4.1_linux_sem_bge`, citada
+  no TCC e que faltava nesta cópia.
+
 ## 0.4.5 — 23 de novembro de 2026
 
 Correção da medida de citações do E9. A aplicação não mudou; mudou só o roteiro de

@@ -1,0 +1,12 @@
+Execução completa do roteiro de avaliação (python -m avaliacao.executar) sobre a
+versão 0.4.1, em 22/11/2026, num ambiente Linux de nuvem com 2 núcleos e Python
+3.13, usado com apoio da ferramenta de IA declarada no capítulo de metodologia.
+O BGE-M3 não estava disponível (sem acesso ao repositório de modelos), de modo
+que E1, E2, E3 e E6 cobrem apenas hash, spaCy, BM25 e a fusão spaCy + BM25.
+
+O que vem desta pasta, no TCC:
+  - E3 com 50 pedidos fora do domínio (hash, spaCy com limiar 0,74, BM25);
+  - E8 com 142 testes e cobertura de 86,7%.
+Para os mesmos geradores, E1, E2, E4, E5 e E7 coincidem com a execução de
+27/10 (pasta resultados/). O E6 desta pasta usa o gerador por hash e não é
+comparável ao E6 do TCC, medido com o BGE-M3.

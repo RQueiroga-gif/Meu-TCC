@@ -18,6 +18,13 @@ Guia completo, com Windows, Docker, modelos reais e solução de problemas:
 
 Pré-requisito: Python 3.11 ou superior.
 
+> **Atalho para a demonstração (Windows):** com o `.env` preenchido, dê dois
+> cliques em `iniciar_demo.bat`. Ele confere o ambiente
+> (`python -m scripts.verificar_ambiente`), indexa a base na primeira vez e sobe
+> API e interface. Antes de gravar, rode também
+> `python -m scripts.verificar_ambiente --provedores` (pasta `backend`), que faz
+> uma chamada curta à Groq e ao Gemini.
+
 ### 1. Backend
 
 ```bash
@@ -78,7 +85,7 @@ dfd-assistido/
 │   │   └── services/        orquestrador, ingestão e exportador .docx
 │   ├── db/                  DDL de cada dialeto (com os gatilhos)
 │   ├── scripts/seed.py      povoamento (--forcar, --reindexar)
-│   ├── tests/               144 testes automatizados
+│   ├── tests/               146 testes automatizados
 │   └── avaliacao/           gabarito, experimentos E1–E9, gráficos e tabelas do cap. 5
 ├── frontend/                interface Streamlit (fala só com a API)
 ├── ingestao/                texto oficial (oficial/, com SHA-256), amostras e download
@@ -218,7 +225,7 @@ python -m pytest
 Cobrem a segmentação normativa (inclusive os casos do HTML oficial), a
 minimização de dados pessoais, a verificação de citações, o índice lexical, as
 regras de governança (testes T1 a T6), a delimitação dos dados do usuário no
-prompt (v0.4) e o percurso completo do UC02 ao UC08 pela API. São 142 testes;
+prompt (v0.4) e o percurso completo do UC02 ao UC08 pela API. São 146 testes;
 as mudanças de cada versão estão em [CHANGELOG.md](CHANGELOG.md).
 
 ## Avaliação (capítulo 6 do TCC)

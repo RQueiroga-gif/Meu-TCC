@@ -1,11 +1,20 @@
 # v0.4: cor de destaque azul institucional. O vermelho padrao do Streamlit
 # aparecia nas barras de progresso e de similaridade e sugeria erro onde nao
 # havia (achado da avaliacao heuristica, heuristica 4: consistencia e padroes).
-[theme]
+#
+# Tema claro e escuro: o usuario escolhe no menu (tres pontos, canto superior
+# direito) > Settings > Theme. Sem "base" fixo, o padrao segue o sistema
+# operacional. No escuro, o azul e mais claro para manter o contraste.
+[theme.light]
 primaryColor = "#1f4e79"
 
+[theme.dark]
+primaryColor = "#5b9bd5"
+
 [client]
-toolbarMode = "minimal"
+# "viewer": mostra o menu com as opcoes de visualizacao (tema, imprimir),
+# sem as de desenvolvedor (rerun, limpar cache, deploy).
+toolbarMode = "viewer"
 
 [browser]
 gatherUsageStats = false

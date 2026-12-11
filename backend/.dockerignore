@@ -7,3 +7,5 @@ db/*.npz
 saida/
 tests/
 .env
+db/*.json.gz
+avaliacao/cache/
